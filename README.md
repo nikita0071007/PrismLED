@@ -1,2 +1,2 @@
-# Prism LED
-Android BLE RGB controller. Experimental build. Hardware compatibility not yet verified. The application uses local microphone input for music effects and does not transmit audio. Source code is generated for this project.
+# Prism LED 0.1
+Android BLE RGB controller (Android 6+). Русский интерфейс, 25 режимов, включая 4 музыкальных и 2 режима флага России. Музыка анализируется через микрофон локально. Флаг — чередование белого, синего и красного на всей ленте, не отдельные зоны. Поддержка двух экспериментальных вариантов Lotus Lantern/ELK-BLEDOM, совместимость с конкретным устройством не подтверждена. Перед подключением закрыть Lotus Lantern. В Actions скачайте PrismLED-APK и распакуйте app-debug.apk.

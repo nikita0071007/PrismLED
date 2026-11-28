@@ -1,0 +1,36 @@
+package com.prismled.control;
+final class Engine {
+ static final int WHITE=0xffffff, BLUE=0x0000ff, RED=0xff0000;
+ static final int[] FLAG={WHITE,BLUE,RED};
+ static final int[] RAINBOW={RED,0xff8000,0xffff00,0x00ff00,0x00ffff,BLUE,0xff00ff};
+ static final String[] MODES={"Постоянный цвет","Радуга","RGB перелив","Закат","Океан","Аврора","Лава","Неон","Мята","Розовый рассвет","Свеча","Космос","Ледяной свет","Дыхание","Золотое сияние","Флаг России — плавно","Флаг России — по очереди","Смена цветов","Пастель","Лес","Сумерки","Музыка — громкость","Музыка — бас","Музыка — цветовой спектр","Музыка — ритм"};
+ static byte[] frame(int variant,int... data){byte[] b=new byte[9];b[0]=0x7e;b[8]=(byte)0xef;for(int i=0;i<data.length&&i<6;i++)b[i+2]=(byte)data[i];b[1]=(byte)(variant==1?0:(data[0]==5?7:4));if(variant==0&&data[0]==5)b[7]=0x10;return b;}
+ static byte[] color(int rgb,int variant){return frame(variant,5,3,rgb>>16&255,rgb>>8&255,rgb&255);}
+ static byte[] power(boolean on,int variant){return frame(variant,4,on?0xf0:0,0,on?1:0,255);}
+ static byte[] brightness(int n,int variant){return frame(variant,1,Math.max(0,Math.min(100,n)));}
+ static int mix(int a,int b,double f){f=clamp(f);int c=0;for(int shift=0;shift<=16;shift+=8)c|=((int)Math.round(((a>>shift)&255)*(1-f)+((b>>shift)&255)*f))<<shift;return c;}
+ static int scale(int a,double f){return mix(0,a,f);}
+ static double clamp(double x){return Math.max(0,Math.min(1,x));}
+ static int cycle(int[] p,double t,boolean smooth){double v=((t%p.length)+p.length)%p.length;int i=(int)v;return smooth?mix(p[i],p[(i+1)%p.length],v-i):p[i];}
+ static int effect(int mode,int base,double t,double volume,double bass,double beat){switch(mode){
+ case 0:return base;case 1:return cycle(RAINBOW,t,true);case 2:return cycle(new int[]{RED,0x00ff00,BLUE},t,true);
+ case 3:return cycle(new int[]{0xff4500,0xffa000,0xff2366,0x6b20ae},t,true);
+ case 4:return cycle(new int[]{0x0055ff,0x00ddcc,0x006699},t,true);
+ case 5:return cycle(new int[]{0x00ff99,0x5522ff,0x00aaff},t,true);
+ case 6:return cycle(new int[]{0x660000,0xff2200,0xffa000},t,true);
+ case 7:return cycle(new int[]{0xff00ff,0x00ffff,0x4422ff},t,true);
+ case 8:return cycle(new int[]{0x00ff88,0x88ffdd,0x008877},t,true);
+ case 9:return cycle(new int[]{0xff4477,0xffaadd,0xffc080},t,true);
+ case 10:return scale(0xffa030,0.78+0.13*Math.sin(t*5)+0.08*Math.sin(t*11));
+ case 11:return cycle(new int[]{0x120060,0x5500aa,0x003399},t,true);
+ case 12:return cycle(new int[]{0xaaddff,0x2277ff,WHITE},t,true);
+ case 13:return scale(base,0.18+0.82*(1+Math.sin(t*Math.PI))/2);
+ case 14:return cycle(new int[]{0xffa000,0xffdd55,0xff6600},t,true);
+ case 15:return cycle(FLAG,t,true);case 16:return cycle(FLAG,t,false);case 17:return cycle(RAINBOW,t,false);
+ case 18:return cycle(new int[]{0xffaacc,0xaaffdd,0xaaccff,0xffdd99},t,true);
+ case 19:return cycle(new int[]{0x115522,0x00aa44,0x99bb22},t,true);
+ case 20:return cycle(new int[]{0x332266,0x993366,0x114477},t,true);
+ case 21:return scale(base,0.08+0.92*volume);case 22:return scale(base,0.08+0.92*bass);
+ case 23:return scale(cycle(RAINBOW,volume*6,true),0.15+0.85*volume);
+ case 24:return scale(cycle(RAINBOW,t,true),0.15+0.85*beat);default:return base;}}
+}
