@@ -5,9 +5,9 @@ final class Engine {
  static final int[] RAINBOW={RED,0xff8000,0xffff00,0x00ff00,0x00ffff,BLUE,0xff00ff};
  static final String[] MODES={"Постоянный цвет","Радуга","RGB перелив","Закат","Океан","Аврора","Лава","Неон","Мята","Розовый рассвет","Свеча","Космос","Ледяной свет","Дыхание","Золотое сияние","Флаг России — плавно","Флаг России — по очереди","Смена цветов","Пастель","Лес","Сумерки","Музыка — громкость","Музыка — бас","Музыка — цветовой спектр","Музыка — ритм"};
  static byte[] frame(int variant,int... data){byte[] b=new byte[9];b[0]=0x7e;b[8]=(byte)0xef;for(int i=0;i<data.length&&i<6;i++)b[i+2]=(byte)data[i];b[1]=(byte)(variant==1?0:(data[0]==5?7:4));if(variant==0&&data[0]==5)b[7]=0x10;return b;}
- static byte[] color(int rgb,int variant){return frame(variant,5,3,rgb>>16&255,rgb>>8&255,rgb&255);}
- static byte[] power(boolean on,int variant){return frame(variant,4,on?0xf0:0,0,on?1:0,255);}
- static byte[] brightness(int n,int variant){return frame(variant,1,Math.max(0,Math.min(100,n)));}
+ static byte[] color(int rgb,int variant){if(variant==3)return new byte[]{0x69,(byte)0x96,5,2,(byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb};byte[] b=frame(variant,5,3,rgb>>16&255,rgb>>8&255,rgb&255);if(variant==2)b[7]=0x10;if(variant==4)b[7]=0x0a;return b;}
+ static byte[] power(boolean on,int variant){if(variant==3)return new byte[]{0x69,(byte)0x96,2,1,(byte)(on?1:0)};return frame(variant,4,on?(variant==2?1:0xf0):0,0,on?1:0,255);}
+ static byte[] brightness(int n,int variant){if(variant==3)return null;return variant==2?frame(variant,1,Math.max(0,Math.min(100,n)),3,255,255):frame(variant,1,Math.max(0,Math.min(100,n)));}
  static int mix(int a,int b,double f){f=clamp(f);int c=0;for(int shift=0;shift<=16;shift+=8)c|=((int)Math.round(((a>>shift)&255)*(1-f)+((b>>shift)&255)*f))<<shift;return c;}
  static int scale(int a,double f){return mix(0,a,f);}
  static double clamp(double x){return Math.max(0,Math.min(1,x));}
