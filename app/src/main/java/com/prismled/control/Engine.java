@@ -8,6 +8,13 @@ final class Engine {
  static byte[] color(int rgb,int variant){if(variant==3)return new byte[]{0x69,(byte)0x96,5,2,(byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb};byte[] b=frame(variant,5,3,rgb>>16&255,rgb>>8&255,rgb&255);if(variant==2)b[7]=0x10;if(variant==4)b[7]=0x0a;return b;}
  static byte[] power(boolean on,int variant){if(variant==3)return new byte[]{0x69,(byte)0x96,2,1,(byte)(on?1:0)};return frame(variant,4,on?(variant==2?1:0xf0):0,0,on?1:0,255);}
  static byte[] brightness(int n,int variant){if(variant==3)return null;return variant==2?frame(variant,1,Math.max(0,Math.min(100,n)),3,255,255):frame(variant,1,Math.max(0,Math.min(100,n)));}
+ static final String[] ORDERS={"RGB","RBG","GRB","GBR","BRG","BGR"};
+ static int reorder(int rgb,int order){String p=ORDERS[Math.max(0,Math.min(5,order))];int[] c={rgb>>16&255,rgb>>8&255,rgb&255};return c["RGB".indexOf(p.charAt(0))]<<16|c["RGB".indexOf(p.charAt(1))]<<8|c["RGB".indexOf(p.charAt(2))];}
+ static int orderFromObservation(String observed){for(int i=0;i<ORDERS.length;i++)if(ORDERS[i].equals(observed))return i;return -1;}
+ static byte[] mrPower(boolean on,boolean reversed){return new byte[]{(byte)0xbc,1,1,(byte)(on!=reversed?1:0),0x55};}
+ static byte[] mrColor(int rgb,int order){int c=reorder(rgb,order);double r=(c>>16&255)/255.0,g=(c>>8&255)/255.0,b=(c&255)/255.0;double max=Math.max(r,Math.max(g,b)),min=Math.min(r,Math.min(g,b)),delta=max-min,h=0;if(delta>0){if(max==r)h=60*((g-b)/delta);else if(max==g)h=60*(2+(b-r)/delta);else h=60*(4+(r-g)/delta);if(h<0)h+=360;}int hue=((int)Math.round(h))%360,sat=max==0?0:(int)Math.round(delta/max*1000);return new byte[]{(byte)0xbc,4,6,(byte)(hue>>8),(byte)hue,(byte)(sat>>8),(byte)sat,0,0,0x55};}
+ static int mrLevel(int rgb){return (int)Math.round(1000*Math.max(rgb>>16&255,Math.max(rgb>>8&255,rgb&255))/255.0);}
+ static byte[] mrBrightness(int n){n=Math.max(0,Math.min(1000,n));return new byte[]{(byte)0xbc,5,6,(byte)(n>>8),(byte)n,0,0,0,0,0x55};}
  static int mix(int a,int b,double f){f=clamp(f);int c=0;for(int shift=0;shift<=16;shift+=8)c|=((int)Math.round(((a>>shift)&255)*(1-f)+((b>>shift)&255)*f))<<shift;return c;}
  static int scale(int a,double f){return mix(0,a,f);}
  static double clamp(double x){return Math.max(0,Math.min(1,x));}

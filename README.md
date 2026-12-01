@@ -3,3 +3,6 @@ Android BLE RGB controller (Android 6+). Русский интерфейс, 25 �
 
 ## v0.2
 Expanded BLE diagnostics, alternate power/color frames for Lotus Lantern, ELK-BLEDOB and BJ_LED, explicit write mode and channel selection, paced no-response writes. Actual Ozon controller is not yet identified; hardware test required. The diagnostics are local and copied only by the user. Sources: https://github.com/Rxflex/LotusLantern/blob/main/docs/PROTOCOL.md ; https://github.com/muntahics/ELK-BLEDOM ; https://github.com/dave-code-ruiz/elkbledom/blob/main/sniffing_ble_device.md
+
+## 0.3 — MR Star
+Uses the MR Star BC/55 framing and exact FFF0/FFF3 service/characteristic, with separate HSV color and brightness commands. Shows only GATT--DEMO; asks the user to confirm the MAC. The three-step color calibration determines the physical RGB permutation locally without rewriting controller configuration. 25 app-generated whole-strip effects, four microphone-based modes, two sequential flag modes. No per-pixel support claimed. Firmware color mapping and live music remain to be tested on hardware. References: https://github.com/Luiscrespo-bot/Tira-led/blob/main/Solucion ; https://github.com/witchbladeq/MR-Star-OpenRGB .
