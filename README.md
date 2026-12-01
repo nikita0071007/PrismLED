@@ -3,3 +3,6 @@ Separate Android app (com.prismled.diagnostic), built on ble-diagnostic branch. 
 
 ## 1.1
 Fix Android 12+ Bluetooth scan declaration (`neverForLocation`); log permissions and location-service status; 22-second scanning, explicit unfiltered scan, batch callbacks. Note: Android may filter certain beacons when neverForLocation is declared. No location data accessed or transmitted. An empty baseline is a valid snapshot. Hardware testing still required.
+
+## 1.2 MR Star targeted diagnostic
+Only exact GATT--DEMO advertisements shown. User must verify their own MAC against official app; only FFF0/FFF3 writes enabled. BC/55 frames confirmed by static inspection of MR Star 1.0.0 DEX (MyApplication.sendDataToBle, AdjustFragment switch/color/brightness). Power opcode 01, both value polarities available for testing. Hue/saturation and brightness tests. No original APK or device-specific MAC in repo. Hardware compatibility not yet confirmed.
