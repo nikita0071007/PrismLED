@@ -9,3 +9,5 @@ Uses the MR Star BC/55 framing and exact FFF0/FFF3 service/characteristic, with 
 
 ## 0.4
 MR Star 1.0.0 supplied APK: inspected classes.dex (ModeFragment.sendModeByIndex, ModeFragment$1 speed, direction callback, MicroPhoneFragment) and resources.arsc (cmode1..117). Native effects use BC 06 02 hi lo 55, speed 08, direction 07, microphone 0F/11. Russian labels independently translated; firmware may implement fewer effects. Native mode suspends phone RGB stream. Custom flag normalizes brightness across transitions; queue alternates hue and brightness when both pending. Hardware test required. No original APK or artwork redistributed.
+
+Exact 140 RGB entries from ColorUtils.COLOR_LIST_140 in supplied APK are exposed as a palette picker; original orange #FF7D00. Mic sensitivity 0x12 from MicroPhoneFragment$1. Device-side effects use controller's current channel order, software RGB permutation only applies to custom colors. No changes to LED count or persistent controller wiring settings.
