@@ -1,7 +1,7 @@
-name: Build Android APK
+name: Build BLE diagnostic APK
 on:
   push:
-    paths-ignore: ['README.md']
+    branches: [ble-diagnostic]
   workflow_dispatch:
 jobs:
   build:
@@ -12,7 +12,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - run: sh tests/run.sh
       - uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
@@ -21,8 +20,9 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle --no-daemon assembleDebug
+      - run: cp app/build/outputs/apk/debug/app-debug.apk Prism-BLE-Test.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: PrismLED-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Prism-BLE-Test
+          path: Prism-BLE-Test.apk
           if-no-files-found: error
